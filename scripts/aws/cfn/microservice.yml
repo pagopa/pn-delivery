@@ -1023,6 +1023,7 @@ Resources:
         ContainerEnvEntry72: !Sub "PN_DELIVERY_EVENTBRIDGE_SOURCE=pn-delivery"
         ContainerEnvEntry73: !Sub "PN_DELIVERY_EVENTBRIDGE_NOTIFICATIONVIEWEDDETAILTYPE=InformalNotificationViewedEvent"
         ContainerEnvEntry74: !Sub "PN_DELIVERY_TOPICS_NOTIFICATION_REFUSED=${PnNotificationRefusedQueueName}"
+        ContainerEnvEntry75: !Sub "PN_DELIVERY_CAMPAIGNBASEURL=http://${ApplicationLoadBalancerDomain}:8080"
         ContainerSecret1: !Sub "ASSERTION_REST_SUBSCRIPTION_KEY=arn:aws:secretsmanager:${AWS::Region}:${AWS::AccountId}:secret:pn-Delivery-Secrets:AssertionRestSubscriptionKey:AWSCURRENT:"
         ApplicativeEnvFileChecksum: !Ref ApplicativeEnvFileChecksum
         MicroServiceSecretPrefix: pn-Delivery-Secrets

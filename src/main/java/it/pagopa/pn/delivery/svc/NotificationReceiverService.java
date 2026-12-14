@@ -353,7 +353,7 @@ public class NotificationReceiverService {
 		log.debug("New informal notification validation OK for paProtocolNumber={}", newInformalNotificationRequest.getPaProtocolNumber() );
 		log.logCheckingOutcome("New informal notification request validation process", true, "");
 
-		internalNotification.setTaxonomyCode(retrieveTaxonomyCodeByCampaign(internalNotification.getCampaignId(), internalNotification.getSenderPaId()));
+//		internalNotification.setTaxonomyCode(retrieveTaxonomyCodeByCampaign(internalNotification.getCampaignId(), internalNotification.getSenderPaId()));
 		setPhysicalAddressLookup(internalNotification);
 		String iun = generateIun(internalNotification, informalIunGenerator);
 
@@ -384,10 +384,10 @@ public class NotificationReceiverService {
 				.build();
 	}
 
-	private String retrieveTaxonomyCodeByCampaign(String campaignId, String paId) {
-		log.debug("Retrieving taxonomy code from campaign with campaignId={} and paId={}", campaignId, paId);
-		CampaignDetail campaign = campaignService.getCampaign(campaignId, paId);
-		return campaign.getTaxonomyCode();
-	}
+//	private String retrieveTaxonomyCodeByCampaign(String campaignId, String paId) {
+//		log.debug("Retrieving taxonomy code from campaign with campaignId={} and paId={}", campaignId, paId);
+//		CampaignDetail campaign = campaignService.getCampaign(campaignId, paId);
+//		return campaign.getTaxonomyCode();
+//	}
 
 }

@@ -12,7 +12,7 @@ import java.util.List;
 @Builder(toBuilder = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class Campaign {
+public class CampaignInt {
     private String campaignId;
     private String senderId;
     private String title;
@@ -29,4 +29,3 @@ public class Campaign {
     private String taxonomyCode;
     private String serviceName;
 }
-

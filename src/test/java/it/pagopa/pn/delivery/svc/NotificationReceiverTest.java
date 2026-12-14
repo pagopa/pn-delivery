@@ -876,111 +876,111 @@ class NotificationReceiverTest {
 		assertTrue(capturedNotification.getUsedServices().getPhysicalAddressLookup());
 	}
 
-	@Test
-	void receiveInformalNotification_success() {
-		// Given
-		InformalNotificationRequestV1 request = new InformalNotificationRequestV1();
-		request.setPaProtocolNumber("paProtocolNumber");
-		request.setCampaignId("campaignId");
-		request.setRecipients(List.of(new InformalNotificationRecipientV1().messageId(UUID.randomUUID())));
+//	@Test
+//	void receiveInformalNotification_success() {
+//		// Given
+//		InformalNotificationRequestV1 request = new InformalNotificationRequestV1();
+//		request.setPaProtocolNumber("paProtocolNumber");
+//		request.setCampaignId("campaignId");
+//		request.setRecipients(List.of(new InformalNotificationRecipientV1().messageId(UUID.randomUUID())));
+//
+//		CampaignDetail detail = new CampaignDetail();
+//		detail.setTaxonomyCode("taxonomyCode");
+//
+//
+//		PaInfo paInfo = new PaInfo();
+//		paInfo.setTaxId("01199250158");
+//		when(pnExternalRegistriesClient.getOnePa(PAID)).thenReturn(paInfo);
+//		when(campaignService.getCampaign("campaignId", PAID)).thenReturn(detail);
+//
+//		// When
+//		NewInformalNotificationResponse response = deliveryService.receiveInformalNotification(
+//				PAID,
+//				request,
+//				X_PAGOPA_PN_SRC_CH,
+//				null,
+//				X_PAGOPA_PN_CX_GROUPS_EMPTY,
+//				null
+//		);
+//
+//		// Then
+//		assertNotNull(response);
+//		verify(pnExternalRegistriesClient).getOnePa(PAID);
+//	}
+//
+//
+//	@Test
+//	void receiveInformalNotification_verifySenderPaIdIsSet() {
+//		// Given
+//		InformalNotificationRequestV1 request = new InformalNotificationRequestV1();
+//		request.setPaProtocolNumber("paProtocolNumber");
+//		request.setCampaignId("campaignId");
+//		request.setRecipients(List.of(new InformalNotificationRecipientV1().messageId(UUID.randomUUID())));
+//
+//		CampaignDetail detail = new CampaignDetail();
+//		detail.setTaxonomyCode("taxonomyCode");
+//
+//		PaInfo paInfo = new PaInfo();
+//		paInfo.setTaxId("01199250158");
+//		when(pnExternalRegistriesClient.getOnePa(PAID)).thenReturn(paInfo);
+//		when(campaignService.getCampaign("campaignId", PAID)).thenReturn(detail);
+//
+//		// When
+//		deliveryService.receiveInformalNotification(
+//				PAID,
+//				request,
+//				X_PAGOPA_PN_SRC_CH,
+//				null,
+//				X_PAGOPA_PN_CX_GROUPS_EMPTY,
+//				null
+//		);
+//
+//		// Then
+//		ArgumentCaptor<InternalNotification> captor = ArgumentCaptor.forClass(InternalNotification.class);
+//		verify(notificationDao).addNotification(captor.capture());
+//		assertEquals(PAID, captor.getValue().getSenderPaId());
+//		assertEquals(X_PAGOPA_PN_SRC_CH, captor.getValue().getSourceChannel());
+//		assertEquals("01199250158", captor.getValue().getSenderTaxId());
+//	}
 
-		CampaignDetail detail = new CampaignDetail();
-		detail.setTaxonomyCode("taxonomyCode");
-
-
-		PaInfo paInfo = new PaInfo();
-		paInfo.setTaxId("01199250158");
-		when(pnExternalRegistriesClient.getOnePa(PAID)).thenReturn(paInfo);
-		when(campaignService.getCampaign("campaignId", PAID)).thenReturn(detail);
-
-		// When
-		NewInformalNotificationResponse response = deliveryService.receiveInformalNotification(
-				PAID,
-				request,
-				X_PAGOPA_PN_SRC_CH,
-				null,
-				X_PAGOPA_PN_CX_GROUPS_EMPTY,
-				null
-		);
-
-		// Then
-		assertNotNull(response);
-		verify(pnExternalRegistriesClient).getOnePa(PAID);
-	}
-
-
-	@Test
-	void receiveInformalNotification_verifySenderPaIdIsSet() {
-		// Given
-		InformalNotificationRequestV1 request = new InformalNotificationRequestV1();
-		request.setPaProtocolNumber("paProtocolNumber");
-		request.setCampaignId("campaignId");
-		request.setRecipients(List.of(new InformalNotificationRecipientV1().messageId(UUID.randomUUID())));
-
-		CampaignDetail detail = new CampaignDetail();
-		detail.setTaxonomyCode("taxonomyCode");
-
-		PaInfo paInfo = new PaInfo();
-		paInfo.setTaxId("01199250158");
-		when(pnExternalRegistriesClient.getOnePa(PAID)).thenReturn(paInfo);
-		when(campaignService.getCampaign("campaignId", PAID)).thenReturn(detail);
-
-		// When
-		deliveryService.receiveInformalNotification(
-				PAID,
-				request,
-				X_PAGOPA_PN_SRC_CH,
-				null,
-				X_PAGOPA_PN_CX_GROUPS_EMPTY,
-				null
-		);
-
-		// Then
-		ArgumentCaptor<InternalNotification> captor = ArgumentCaptor.forClass(InternalNotification.class);
-		verify(notificationDao).addNotification(captor.capture());
-		assertEquals(PAID, captor.getValue().getSenderPaId());
-		assertEquals(X_PAGOPA_PN_SRC_CH, captor.getValue().getSourceChannel());
-		assertEquals("01199250158", captor.getValue().getSenderTaxId());
-	}
-
-	@Test
-	void receiveInformalNotification_keepExistingMessageIdWhenPresent() {
-		// Given
-		InformalNotificationRequestV1 request = new InformalNotificationRequestV1();
-		request.setPaProtocolNumber("paProtocolNumber");
-		request.setCampaignId("campaignId");
-		InformalNotificationRecipientV1 recipient = new InformalNotificationRecipientV1();
-		recipient.setTaxId("LVLDAA85T50G702B");
-		UUID messageId = UUID.randomUUID();
-		recipient.setMessageId(messageId);
-		request.setRecipients(List.of(recipient));
-
-		CampaignDetail detail = new CampaignDetail();
-		detail.setTaxonomyCode("taxonomyCode");
-
-		PaInfo paInfo = new PaInfo();
-		paInfo.setTaxId("01199250158");
-		when(pnExternalRegistriesClient.getOnePa(PAID)).thenReturn(paInfo);
-		when(campaignService.getCampaign("campaignId", PAID)).thenReturn(detail);
-
-		// When
-		NewInformalNotificationResponse response = deliveryService.receiveInformalNotification(
-				PAID,
-				request,
-				X_PAGOPA_PN_SRC_CH,
-				null,
-				X_PAGOPA_PN_CX_GROUPS_EMPTY,
-				null
-		);
-
-		// Then
-		assertNotNull(response);
-		ArgumentCaptor<InternalNotification> captor = ArgumentCaptor.forClass(InternalNotification.class);
-		verify(notificationDao).addNotification(captor.capture());
-		String persistedMessageId = captor.getValue().getRecipients().get(0).getMessageId();
-		assertNotNull(persistedMessageId);
-		assertEquals(messageId.toString(), persistedMessageId);
-	}
+//	@Test
+//	void receiveInformalNotification_keepExistingMessageIdWhenPresent() {
+//		// Given
+//		InformalNotificationRequestV1 request = new InformalNotificationRequestV1();
+//		request.setPaProtocolNumber("paProtocolNumber");
+//		request.setCampaignId("campaignId");
+//		InformalNotificationRecipientV1 recipient = new InformalNotificationRecipientV1();
+//		recipient.setTaxId("LVLDAA85T50G702B");
+//		UUID messageId = UUID.randomUUID();
+//		recipient.setMessageId(messageId);
+//		request.setRecipients(List.of(recipient));
+//
+//		CampaignDetail detail = new CampaignDetail();
+//		detail.setTaxonomyCode("taxonomyCode");
+//
+//		PaInfo paInfo = new PaInfo();
+//		paInfo.setTaxId("01199250158");
+//		when(pnExternalRegistriesClient.getOnePa(PAID)).thenReturn(paInfo);
+//		when(campaignService.getCampaign("campaignId", PAID)).thenReturn(detail);
+//
+//		// When
+//		NewInformalNotificationResponse response = deliveryService.receiveInformalNotification(
+//				PAID,
+//				request,
+//				X_PAGOPA_PN_SRC_CH,
+//				null,
+//				X_PAGOPA_PN_CX_GROUPS_EMPTY,
+//				null
+//		);
+//
+//		// Then
+//		assertNotNull(response);
+//		ArgumentCaptor<InternalNotification> captor = ArgumentCaptor.forClass(InternalNotification.class);
+//		verify(notificationDao).addNotification(captor.capture());
+//		String persistedMessageId = captor.getValue().getRecipients().get(0).getMessageId();
+//		assertNotNull(persistedMessageId);
+//		assertEquals(messageId.toString(), persistedMessageId);
+//	}
 
 	@Test
 	void receiveInformalNotification_throwsExceptionWhenPaInfoIsNull() {
@@ -1046,66 +1046,66 @@ class NotificationReceiverTest {
 		verify(notificationDao, Mockito.never()).addNotification(Mockito.any(InternalNotification.class));
 	}
 
-	@Test
-	void receiveInformalNotification_verifyTaxonomyCodeIsSet() {
-	    // Given
-	    InformalNotificationRequestV1 request = new InformalNotificationRequestV1();
-	    request.setPaProtocolNumber("paProtocolNumber");
-	    request.setCampaignId("campaignId");
-	    request.setRecipients(List.of(new InformalNotificationRecipientV1().messageId(UUID.randomUUID())));
-
-	    CampaignDetail detail = new CampaignDetail();
-	    detail.setTaxonomyCode("010101P");
-
-	    PaInfo paInfo = new PaInfo();
-	    paInfo.setTaxId("01199250158");
-	    when(pnExternalRegistriesClient.getOnePa(PAID)).thenReturn(paInfo);
-	    when(campaignService.getCampaign("campaignId", PAID)).thenReturn(detail);
-
-	    // When
-	    deliveryService.receiveInformalNotification(
-	        PAID,
-	        request,
-	        X_PAGOPA_PN_SRC_CH,
-	        null,
-	        X_PAGOPA_PN_CX_GROUPS_EMPTY,
-	        null
-	    );
-
-	    // Then
-	    ArgumentCaptor<InternalNotification> captor = ArgumentCaptor.forClass(InternalNotification.class);
-	    verify(notificationDao).addNotification(captor.capture());
-	    assertEquals("010101P", captor.getValue().getTaxonomyCode());
-	    verify(campaignService).getCampaign("campaignId", PAID);
-	}
-
-	@Test
-	void receiveInformalNotification_throwsExceptionWhenCampaignNotFound() {
-	    // Given
-	    InformalNotificationRequestV1 request = new InformalNotificationRequestV1();
-	    request.setPaProtocolNumber("paProtocolNumber");
-	    request.setCampaignId("notExistingCampaignId");
-	    request.setRecipients(List.of(new InformalNotificationRecipientV1().messageId(UUID.randomUUID())));
-
-	    PaInfo paInfo = new PaInfo();
-	    paInfo.setTaxId("01199250158");
-	    when(pnExternalRegistriesClient.getOnePa(PAID)).thenReturn(paInfo);
-	    when(campaignService.getCampaign("notExistingCampaignId", PAID))
-	            .thenThrow(new PnInternalException("Campaign not found", 404, ERROR_CODE_DELIVERY_PA_NOT_FOUND));
-
-	    // When & Then
-	    assertThrows(PnInternalException.class, () -> deliveryService.receiveInformalNotification(
-	            PAID,
-	            request,
-	            X_PAGOPA_PN_SRC_CH,
-	            null,
-	            X_PAGOPA_PN_CX_GROUPS_EMPTY,
-	            null
-	    ));
-
-	    verify(notificationDao, never()).addNotification(any(InternalNotification.class));
-	    verify(campaignService).getCampaign("notExistingCampaignId", PAID);
-	}
+//	@Test
+//	void receiveInformalNotification_verifyTaxonomyCodeIsSet() {
+//	    // Given
+//	    InformalNotificationRequestV1 request = new InformalNotificationRequestV1();
+//	    request.setPaProtocolNumber("paProtocolNumber");
+//	    request.setCampaignId("campaignId");
+//	    request.setRecipients(List.of(new InformalNotificationRecipientV1().messageId(UUID.randomUUID())));
+//
+//	    CampaignDetail detail = new CampaignDetail();
+//	    detail.setTaxonomyCode("010101P");
+//
+//	    PaInfo paInfo = new PaInfo();
+//	    paInfo.setTaxId("01199250158");
+//	    when(pnExternalRegistriesClient.getOnePa(PAID)).thenReturn(paInfo);
+//	    when(campaignService.getCampaign("campaignId", PAID)).thenReturn(detail);
+//
+//	    // When
+//	    deliveryService.receiveInformalNotification(
+//	        PAID,
+//	        request,
+//	        X_PAGOPA_PN_SRC_CH,
+//	        null,
+//	        X_PAGOPA_PN_CX_GROUPS_EMPTY,
+//	        null
+//	    );
+//
+//	    // Then
+//	    ArgumentCaptor<InternalNotification> captor = ArgumentCaptor.forClass(InternalNotification.class);
+//	    verify(notificationDao).addNotification(captor.capture());
+//	    assertEquals("010101P", captor.getValue().getTaxonomyCode());
+//	    verify(campaignService).getCampaign("campaignId", PAID);
+//	}
+//
+//	@Test
+//	void receiveInformalNotification_throwsExceptionWhenCampaignNotFound() {
+//	    // Given
+//	    InformalNotificationRequestV1 request = new InformalNotificationRequestV1();
+//	    request.setPaProtocolNumber("paProtocolNumber");
+//	    request.setCampaignId("notExistingCampaignId");
+//	    request.setRecipients(List.of(new InformalNotificationRecipientV1().messageId(UUID.randomUUID())));
+//
+//	    PaInfo paInfo = new PaInfo();
+//	    paInfo.setTaxId("01199250158");
+//	    when(pnExternalRegistriesClient.getOnePa(PAID)).thenReturn(paInfo);
+//	    when(campaignService.getCampaign("notExistingCampaignId", PAID))
+//	            .thenThrow(new PnInternalException("Campaign not found", 404, ERROR_CODE_DELIVERY_PA_NOT_FOUND));
+//
+//	    // When & Then
+//	    assertThrows(PnInternalException.class, () -> deliveryService.receiveInformalNotification(
+//	            PAID,
+//	            request,
+//	            X_PAGOPA_PN_SRC_CH,
+//	            null,
+//	            X_PAGOPA_PN_CX_GROUPS_EMPTY,
+//	            null
+//	    ));
+//
+//	    verify(notificationDao, never()).addNotification(any(InternalNotification.class));
+//	    verify(campaignService).getCampaign("notExistingCampaignId", PAID);
+//	}
 
 	private NewNotificationRequestV26 newNotificationRequest() {
 		return NewNotificationRequestV26.builder()

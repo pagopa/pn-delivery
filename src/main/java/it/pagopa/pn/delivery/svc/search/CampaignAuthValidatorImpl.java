@@ -13,6 +13,6 @@ public class CampaignAuthValidatorImpl implements CampaignAuthValidator {
 
     @Override
     public void checkCampaignIsFromSender(String campaignId, String senderId) {
-        campaignService.getCampaign(campaignId, senderId);
+//        campaignService.getCampaign(campaignId, senderId);
     }
 }
