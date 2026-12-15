@@ -13,11 +13,11 @@ import java.util.Set;
 @Builder(toBuilder = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class WorkFlowEntity {
-	private ChannelType channel;
+public class WorkFlowInt {
+	private ChannelTypeInt channel;
 	private Set<RecipientTypeInt> recipientType;
 	private Duration timeout;
-	private Set<DesiredFeedbackType> desiredFeedback;
+	private Set<DesiredFeedbackTypeInt> desiredFeedback;
 	private Boolean includeAttachment;
 }
 

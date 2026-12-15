@@ -12,21 +12,20 @@ import java.util.List;
 @Builder(toBuilder = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class Campaign {
+public class CampaignInt {
     private String campaignId;
     private String senderId;
     private String title;
     private String descriptionScope;
     private OffsetDateTime startDate;
     private OffsetDateTime endDate;
-    private CampaignStatus status;
+    private CampaignStatusInt status;
     private String senderContact;
     private String serviceId;
     private Boolean sensitiveContent;
     private Boolean stopOnViewed;
     private Boolean stopOnPaid;
-    private List<WorkFlowEntity> workflow;
+    private List<WorkFlowInt> workflow;
     private String taxonomyCode;
     private String serviceName;
 }
-

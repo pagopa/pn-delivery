@@ -2,6 +2,7 @@ package it.pagopa.pn.delivery;
 
 import it.pagopa.pn.commons.conf.SharedAutoConfiguration;
 import it.pagopa.pn.delivery.models.SenderContactsDto;
+import jakarta.annotation.PostConstruct;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -9,7 +10,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
-import jakarta.annotation.PostConstruct;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
@@ -44,6 +44,8 @@ public class PnDeliveryConfigs {
     private String timelineServiceBaseUrl;
 
     private String notificationCostServiceBaseUrl;
+
+    private String campaignBaseUrl;
 
     /** Soglia temporale discriminante per l'instradamento delle notifiche al microservizio notification-cost-service **/
     private Instant newCostServiceNotificationProcessingStartDate;
