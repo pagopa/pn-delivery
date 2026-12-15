@@ -1,6 +1,6 @@
 package it.pagopa.pn.delivery.models.internal.campaign;
 
-public enum CampaignStatus {
+public enum CampaignStatusInt {
     DRAFT,
     IN_PROGRESS,
     CANCELED,

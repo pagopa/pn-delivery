@@ -2,9 +2,7 @@ package it.pagopa.pn.delivery.rest.mapper;
 
 import it.pagopa.pn.commons.utils.qr.models.RecipientTypeInt;
 import it.pagopa.pn.delivery.generated.openapi.msclient.campaign.model.Workflow;
-import it.pagopa.pn.delivery.models.internal.campaign.CampaignInt;
-import it.pagopa.pn.delivery.models.internal.campaign.ChannelType;
-import it.pagopa.pn.delivery.models.internal.campaign.WorkFlowEntity;
+import it.pagopa.pn.delivery.models.internal.campaign.*;
 
 import java.time.Duration;
 import java.time.ZoneOffset;
@@ -29,7 +27,7 @@ public final class CampaignMapper {
                 .descriptionScope(campaign.getDescriptionScope())
                 .startDate(campaign.getStartDate() != null ? campaign.getStartDate().atOffset(ZoneOffset.UTC) : null)
                 .endDate(campaign.getEndDate() != null ? campaign.getEndDate().atOffset(ZoneOffset.UTC) : null)
-                .status(campaign.getStatus() == null ? null : it.pagopa.pn.delivery.models.internal.campaign.CampaignStatus.valueOf(campaign.getStatus().name()))
+                .status(campaign.getStatus() == null ? null : CampaignStatusInt.valueOf(campaign.getStatus().name()))
                 .senderContact(campaign.getSenderContact())
                 .serviceId(campaign.getServiceId())
                 .sensitiveContent(campaign.getSensitiveContent())
@@ -46,10 +44,10 @@ public final class CampaignMapper {
                 .build();
     }
 
-    private static WorkFlowEntity toInternalWorkflowEntity(Workflow workflow) {
+    private static WorkFlowInt toInternalWorkflowEntity(Workflow workflow) {
         assert workflow.getTimeout() != null;
-        return WorkFlowEntity.builder()
-                .channel(ChannelType.valueOf(workflow.getChannel().name()))
+        return WorkFlowInt.builder()
+                .channel(ChannelTypeInt.valueOf(workflow.getChannel().name()))
                 .recipientType(workflow.getRecipientType().stream()
                 .filter(Objects::nonNull)
                 .map(type -> RecipientTypeInt.valueOf(type.name()))
@@ -57,7 +55,7 @@ public final class CampaignMapper {
                 .timeout(Duration.parse(workflow.getTimeout()))
                 .desiredFeedback(workflow.getDesiredFeedback().stream()
                 .filter(Objects::nonNull)
-                .map(df -> it.pagopa.pn.delivery.models.internal.campaign.DesiredFeedbackType.valueOf(df.name()))
+                .map(df -> DesiredFeedbackTypeInt.valueOf(df.name()))
                 .collect(Collectors.toSet()))
                 .includeAttachment(workflow.getIncludeAttachment())
                 .build();
