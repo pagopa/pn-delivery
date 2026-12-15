@@ -1,7 +1,7 @@
 package it.pagopa.pn.delivery.svc.search;
 
 import it.pagopa.pn.delivery.exception.PnCampaignNotFoundException;
-import it.pagopa.pn.delivery.generated.openapi.server.v1.dto.CampaignDetail;
+import it.pagopa.pn.delivery.models.internal.campaign.CampaignInt;
 import it.pagopa.pn.delivery.svc.CampaignService;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -25,19 +25,19 @@ class CampaignAuthValidatorImplTest {
     @Test
     void checkCampaignIsFromSender_doesNotThrow_whenCampaignBelongsToSender() {
         // Arrange
-        Mockito.when(campaignService.getCampaign(CAMPAIGN_ID, SENDER_ID))
-                .thenReturn(new CampaignDetail());
+        Mockito.when(campaignService.getCampaign(CAMPAIGN_ID, SENDER_ID, false))
+                .thenReturn(new CampaignInt());
 
         // Act & Assert
         Assertions.assertDoesNotThrow(() ->
                 campaignAuthValidator.checkCampaignIsFromSender(CAMPAIGN_ID, SENDER_ID));
-        Mockito.verify(campaignService).getCampaign(CAMPAIGN_ID, SENDER_ID);
+        Mockito.verify(campaignService).getCampaign(CAMPAIGN_ID, SENDER_ID, false);
     }
 
     @Test
     void checkCampaignIsFromSender_throwsPnCampaignNotFoundException_whenCampaignDoesNotBelongToSender() {
         // Arrange
-        Mockito.when(campaignService.getCampaign(CAMPAIGN_ID, SENDER_ID))
+        Mockito.when(campaignService.getCampaign(CAMPAIGN_ID, SENDER_ID, false))
                 .thenThrow(new PnCampaignNotFoundException(
                         String.format("Campaign with campaignId=%s and senderId=%s not found", CAMPAIGN_ID, SENDER_ID)));
 
@@ -50,7 +50,7 @@ class CampaignAuthValidatorImplTest {
     void checkCampaignIsFromSender_throwsPnCampaignNotFoundException_whenCampaignDoesNotExistAtAll() {
         // Arrange: senderId "sconosciuto", nessuna campagna per esso configurata
         String unknownSenderId = "00000000-0000-0000-0000-000000000000";
-        Mockito.when(campaignService.getCampaign(CAMPAIGN_ID, unknownSenderId))
+        Mockito.when(campaignService.getCampaign(CAMPAIGN_ID, unknownSenderId, false))
                 .thenThrow(new PnCampaignNotFoundException(
                         String.format("Campaign with campaignId=%s and senderId=%s not found", CAMPAIGN_ID, unknownSenderId)));
 

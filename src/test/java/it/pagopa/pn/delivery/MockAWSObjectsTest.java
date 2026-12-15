@@ -1,7 +1,6 @@
 package it.pagopa.pn.delivery;
 
 import io.awspring.cloud.autoconfigure.sqs.SqsAutoConfiguration;
-import it.pagopa.pn.commons.db.campaign.provider.CampaignServiceCachedProvider;
 import it.pagopa.pn.delivery.config.InformalNotificationSendPaParameterConsumer;
 import it.pagopa.pn.delivery.config.PhysicalAddressLookupParameterConsumer;
 import it.pagopa.pn.delivery.middleware.AsseverationEventsProducer;
@@ -25,9 +24,6 @@ public abstract class MockAWSObjectsTest {
 
     @MockitoBean
     private InformalNotificationSendPaParameterConsumer informalNotificationSendPaParameterConsumer;
-
-    @MockitoBean
-    private CampaignServiceCachedProvider campaignServiceCachedProvider;
 
     @MockitoBean
     private SqsAsyncClient sqsAsyncClient;

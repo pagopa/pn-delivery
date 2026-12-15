@@ -2,6 +2,7 @@ package it.pagopa.pn.delivery.config;
 
 import it.pagopa.pn.delivery.PnDeliveryConfigs;
 import it.pagopa.pn.delivery.generated.openapi.msclient.F24.v1.api.F24ControllerApi;
+import it.pagopa.pn.delivery.generated.openapi.msclient.campaign.api.CampaignsApi;
 import it.pagopa.pn.delivery.generated.openapi.msclient.datavault.v1.ApiClient;
 import it.pagopa.pn.delivery.generated.openapi.msclient.datavault.v1.api.MessagesApi;
 import it.pagopa.pn.delivery.generated.openapi.msclient.datavault.v1.api.NotificationsApi;
@@ -73,6 +74,14 @@ public class MsClientConfig {
             it.pagopa.pn.delivery.generated.openapi.msclient.deliverypush.v1.ApiClient processCostApiClient = new it.pagopa.pn.delivery.generated.openapi.msclient.deliverypush.v1.ApiClient(restTemplate);
             processCostApiClient.setBasePath(cfg.getDeliveryPushBaseUrl());
             return new NotificationProcessCostApi(processCostApiClient);
+        }
+
+        @Bean
+        @Primary
+        CampaignsApi campaignsApi(@Qualifier("withTracing") RestTemplate restTemplate, PnDeliveryConfigs cfg) {
+            it.pagopa.pn.delivery.generated.openapi.msclient.campaign.ApiClient campaignApiClient = new it.pagopa.pn.delivery.generated.openapi.msclient.campaign.ApiClient(restTemplate);
+            campaignApiClient.setBasePath(cfg.getCampaignBaseUrl());
+            return new CampaignsApi(campaignApiClient);
         }
 
         @Bean

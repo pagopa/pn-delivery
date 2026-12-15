@@ -13,9 +13,13 @@ import it.pagopa.pn.delivery.generated.openapi.msclient.F24.v1.model.SaveF24Item
 import it.pagopa.pn.delivery.generated.openapi.msclient.F24.v1.model.SaveF24Request;
 import it.pagopa.pn.delivery.generated.openapi.msclient.externalregistries.v1.model.PaGroup;
 import it.pagopa.pn.delivery.generated.openapi.msclient.externalregistries.v1.model.PaInfo;
-import it.pagopa.pn.delivery.generated.openapi.server.v1.dto.*;
+import it.pagopa.pn.delivery.generated.openapi.server.v1.dto.InformalNotificationRequestV1;
+import it.pagopa.pn.delivery.generated.openapi.server.v1.dto.NewInformalNotificationResponse;
+import it.pagopa.pn.delivery.generated.openapi.server.v1.dto.NewNotificationRequestV26;
+import it.pagopa.pn.delivery.generated.openapi.server.v1.dto.NewNotificationResponse;
 import it.pagopa.pn.delivery.middleware.NotificationDao;
 import it.pagopa.pn.delivery.models.InternalNotification;
+import it.pagopa.pn.delivery.models.internal.campaign.CampaignInt;
 import it.pagopa.pn.delivery.models.internal.notification.InternalUsedService;
 import it.pagopa.pn.delivery.models.internal.notification.NotificationPaymentInfo;
 import it.pagopa.pn.delivery.models.internal.notification.NotificationRecipient;
@@ -386,7 +390,7 @@ public class NotificationReceiverService {
 
 	private String retrieveTaxonomyCodeByCampaign(String campaignId, String paId) {
 		log.debug("Retrieving taxonomy code from campaign with campaignId={} and paId={}", campaignId, paId);
-		CampaignDetail campaign = campaignService.getCampaign(campaignId, paId);
+		CampaignInt campaign = campaignService.getCampaign(campaignId, paId, false);
 		return campaign.getTaxonomyCode();
 	}
 

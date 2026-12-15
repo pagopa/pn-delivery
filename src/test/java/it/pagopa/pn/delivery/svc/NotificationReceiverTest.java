@@ -20,12 +20,15 @@ import it.pagopa.pn.delivery.generated.openapi.msclient.nationalregistries.v1.ap
 import it.pagopa.pn.delivery.generated.openapi.server.v1.dto.*;
 import it.pagopa.pn.delivery.middleware.NotificationDao;
 import it.pagopa.pn.delivery.models.InternalNotification;
+import it.pagopa.pn.delivery.models.internal.campaign.CampaignInt;
 import it.pagopa.pn.delivery.pnclient.externalregistries.PnExternalRegistriesClientImpl;
 import it.pagopa.pn.delivery.pnclient.pnf24.PnF24ClientImpl;
 import it.pagopa.pn.delivery.svc.validation.context.InformalNotificationContext;
 import it.pagopa.pn.delivery.svc.validation.pipeline.ValidationPipeline;
 import it.pagopa.pn.delivery.utils.FeatureFlagUtils;
 import it.pagopa.pn.delivery.utils.NotificationDaoMock;
+import jakarta.validation.Validation;
+import jakarta.validation.ValidatorFactory;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -34,8 +37,6 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mockito;
 import org.modelmapper.ModelMapper;
 
-import jakarta.validation.Validation;
-import jakarta.validation.ValidatorFactory;
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
@@ -884,14 +885,14 @@ class NotificationReceiverTest {
 		request.setCampaignId("campaignId");
 		request.setRecipients(List.of(new InformalNotificationRecipientV1().messageId(UUID.randomUUID())));
 
-		CampaignDetail detail = new CampaignDetail();
+		CampaignInt detail = new CampaignInt();
 		detail.setTaxonomyCode("taxonomyCode");
 
 
 		PaInfo paInfo = new PaInfo();
 		paInfo.setTaxId("01199250158");
 		when(pnExternalRegistriesClient.getOnePa(PAID)).thenReturn(paInfo);
-		when(campaignService.getCampaign("campaignId", PAID)).thenReturn(detail);
+		when(campaignService.getCampaign("campaignId", PAID, false)).thenReturn(detail);
 
 		// When
 		NewInformalNotificationResponse response = deliveryService.receiveInformalNotification(
@@ -917,13 +918,13 @@ class NotificationReceiverTest {
 		request.setCampaignId("campaignId");
 		request.setRecipients(List.of(new InformalNotificationRecipientV1().messageId(UUID.randomUUID())));
 
-		CampaignDetail detail = new CampaignDetail();
+		CampaignInt detail = new CampaignInt();
 		detail.setTaxonomyCode("taxonomyCode");
 
 		PaInfo paInfo = new PaInfo();
 		paInfo.setTaxId("01199250158");
 		when(pnExternalRegistriesClient.getOnePa(PAID)).thenReturn(paInfo);
-		when(campaignService.getCampaign("campaignId", PAID)).thenReturn(detail);
+		when(campaignService.getCampaign("campaignId", PAID, false)).thenReturn(detail);
 
 		// When
 		deliveryService.receiveInformalNotification(
@@ -955,13 +956,13 @@ class NotificationReceiverTest {
 		recipient.setMessageId(messageId);
 		request.setRecipients(List.of(recipient));
 
-		CampaignDetail detail = new CampaignDetail();
+		CampaignInt detail = new CampaignInt();
 		detail.setTaxonomyCode("taxonomyCode");
 
 		PaInfo paInfo = new PaInfo();
 		paInfo.setTaxId("01199250158");
 		when(pnExternalRegistriesClient.getOnePa(PAID)).thenReturn(paInfo);
-		when(campaignService.getCampaign("campaignId", PAID)).thenReturn(detail);
+		when(campaignService.getCampaign("campaignId", PAID, false)).thenReturn(detail);
 
 		// When
 		NewInformalNotificationResponse response = deliveryService.receiveInformalNotification(
@@ -1054,13 +1055,13 @@ class NotificationReceiverTest {
 	    request.setCampaignId("campaignId");
 	    request.setRecipients(List.of(new InformalNotificationRecipientV1().messageId(UUID.randomUUID())));
 
-	    CampaignDetail detail = new CampaignDetail();
+	    CampaignInt detail = new CampaignInt();
 	    detail.setTaxonomyCode("010101P");
 
 	    PaInfo paInfo = new PaInfo();
 	    paInfo.setTaxId("01199250158");
 	    when(pnExternalRegistriesClient.getOnePa(PAID)).thenReturn(paInfo);
-	    when(campaignService.getCampaign("campaignId", PAID)).thenReturn(detail);
+	    when(campaignService.getCampaign("campaignId", PAID, false)).thenReturn(detail);
 
 	    // When
 	    deliveryService.receiveInformalNotification(
@@ -1076,7 +1077,7 @@ class NotificationReceiverTest {
 	    ArgumentCaptor<InternalNotification> captor = ArgumentCaptor.forClass(InternalNotification.class);
 	    verify(notificationDao).addNotification(captor.capture());
 	    assertEquals("010101P", captor.getValue().getTaxonomyCode());
-	    verify(campaignService).getCampaign("campaignId", PAID);
+	    verify(campaignService).getCampaign("campaignId", PAID, false);
 	}
 
 	@Test
@@ -1090,7 +1091,7 @@ class NotificationReceiverTest {
 	    PaInfo paInfo = new PaInfo();
 	    paInfo.setTaxId("01199250158");
 	    when(pnExternalRegistriesClient.getOnePa(PAID)).thenReturn(paInfo);
-	    when(campaignService.getCampaign("notExistingCampaignId", PAID))
+	    when(campaignService.getCampaign("notExistingCampaignId", PAID, false))
 	            .thenThrow(new PnInternalException("Campaign not found", 404, ERROR_CODE_DELIVERY_PA_NOT_FOUND));
 
 	    // When & Then
@@ -1104,7 +1105,7 @@ class NotificationReceiverTest {
 	    ));
 
 	    verify(notificationDao, never()).addNotification(any(InternalNotification.class));
-	    verify(campaignService).getCampaign("notExistingCampaignId", PAID);
+	    verify(campaignService).getCampaign("notExistingCampaignId", PAID, false);
 	}
 
 	private NewNotificationRequestV26 newNotificationRequest() {
