@@ -2,8 +2,8 @@ package it.pagopa.pn.delivery.rest.mapper;
 
 import it.pagopa.pn.delivery.generated.openapi.msclient.campaign.model.Campaign;
 import it.pagopa.pn.delivery.models.internal.campaign.CampaignInt;
-import it.pagopa.pn.delivery.models.internal.campaign.CampaignStatus;
-import it.pagopa.pn.delivery.models.internal.campaign.ChannelType;
+import it.pagopa.pn.delivery.models.internal.campaign.CampaignStatusInt;
+import it.pagopa.pn.delivery.models.internal.campaign.ChannelTypeInt;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -32,9 +32,9 @@ class CampaignMapperTest {
         Assertions.assertEquals(CAMPAIGN_ID, campaignInt.getCampaignId());
         Assertions.assertEquals(OffsetDateTime.parse("2026-01-10T10:15:30Z"), campaignInt.getStartDate());
         Assertions.assertEquals(OffsetDateTime.parse("2026-02-10T10:15:30Z"), campaignInt.getEndDate());
-        Assertions.assertEquals(CampaignStatus.IN_PROGRESS, campaignInt.getStatus());
+        Assertions.assertEquals(CampaignStatusInt.IN_PROGRESS, campaignInt.getStatus());
         Assertions.assertEquals(1, campaignInt.getWorkflow().size());
-        Assertions.assertEquals(ChannelType.IO, campaignInt.getWorkflow().getFirst().getChannel());
+        Assertions.assertEquals(ChannelTypeInt.IO, campaignInt.getWorkflow().getFirst().getChannel());
     }
 
     @Test

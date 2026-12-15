@@ -19,13 +19,13 @@ public class CampaignInt {
     private String descriptionScope;
     private OffsetDateTime startDate;
     private OffsetDateTime endDate;
-    private CampaignStatus status;
+    private CampaignStatusInt status;
     private String senderContact;
     private String serviceId;
     private Boolean sensitiveContent;
     private Boolean stopOnViewed;
     private Boolean stopOnPaid;
-    private List<WorkFlowEntity> workflow;
+    private List<WorkFlowInt> workflow;
     private String taxonomyCode;
     private String serviceName;
 }

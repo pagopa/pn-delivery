@@ -1,6 +1,6 @@
 package it.pagopa.pn.delivery.models.internal.campaign;
 
-public enum DesiredFeedbackType {
+public enum DesiredFeedbackTypeInt {
     READ,
     RECEIVED,
     SENT,

@@ -1,6 +1,6 @@
 package it.pagopa.pn.delivery.models.internal.campaign;
 
-public enum ChannelType {
+public enum ChannelTypeInt {
     IO,
     EMAIL,
     SMS,
