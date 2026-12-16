@@ -1,5 +1,6 @@
 package it.pagopa.pn.delivery.svc;
 
+import it.pagopa.pn.api.dto.events.NotificationViewActorInfo;
 import it.pagopa.pn.commons.log.PnAuditLogBuilder;
 import it.pagopa.pn.commons.log.PnAuditLogEvent;
 import it.pagopa.pn.commons.log.PnAuditLogEventType;
@@ -218,7 +219,8 @@ class InformalNotificationDetailRetrieverStrategyTest {
                 0,
                 null,
                 SOURCE_CHANNEL,
-                SOURCE_CHANNEL_DETAILS
+                SOURCE_CHANNEL_DETAILS,
+                NotificationViewActorInfo.builder().cxId(RECIPIENT_ID).cxType("PF").uid(UID).build()
         );
     }
 
@@ -313,4 +315,3 @@ class InformalNotificationDetailRetrieverStrategyTest {
                 .build();
     }
 }
-

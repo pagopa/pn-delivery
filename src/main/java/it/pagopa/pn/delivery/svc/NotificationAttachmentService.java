@@ -1,6 +1,7 @@
 package it.pagopa.pn.delivery.svc;
 
 import it.pagopa.pn.api.dto.events.NotificationViewDelegateInfo;
+import it.pagopa.pn.api.dto.events.NotificationViewActorInfo;
 import it.pagopa.pn.commons.configs.MVPParameterConsumer;
 import it.pagopa.pn.commons.exceptions.PnHttpResponseException;
 import it.pagopa.pn.commons.exceptions.PnInternalException;
@@ -318,7 +319,12 @@ public class NotificationAttachmentService {
                             .operatorUuid(uid)
                             .build();
                 }
-                notificationViewedEventDispatcher.sendNotificationViewed(iun, Instant.now(), authorizationOutcome.getEffectiveRecipientIdx(), delegateInfo, cxSourceChannel, cxSourceChannelDetails, notification.getCommunicationType());
+                NotificationViewActorInfo actorInfo = NotificationViewActorInfo.builder()
+                        .cxId(cxId)
+                        .cxType(cxType)
+                        .uid(uid)
+                        .build();
+                notificationViewedEventDispatcher.sendNotificationViewed(iun, Instant.now(), authorizationOutcome.getEffectiveRecipientIdx(), delegateInfo, cxSourceChannel, cxSourceChannelDetails, notification.getCommunicationType(), actorInfo);
             }
 
             return InternalAttachmentWithFileKey.of(NotificationAttachmentDownloadMetadataResponse.builder()
@@ -347,7 +353,7 @@ public class NotificationAttachmentService {
         if (CollectionUtils.isEmpty(tagValues)) {
             return null;
         }
-        String tagValue = tagValues.get(0);
+        String tagValue = tagValues.getFirst();
         try {
             return Integer.valueOf(tagValue);
         } catch (NumberFormatException ex) {

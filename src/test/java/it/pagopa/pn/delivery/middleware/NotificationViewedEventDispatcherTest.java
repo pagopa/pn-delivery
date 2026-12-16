@@ -1,6 +1,7 @@
 package it.pagopa.pn.delivery.middleware;
 
 import it.pagopa.pn.api.dto.events.NotificationViewDelegateInfo;
+import it.pagopa.pn.api.dto.events.NotificationViewActorInfo;
 import it.pagopa.pn.delivery.middleware.notificationviewedproducer.NotificationViewedEventStrategy;
 import it.pagopa.pn.delivery.models.internal.notification.CommunicationType;
 import org.junit.jupiter.api.BeforeEach;
@@ -40,9 +41,11 @@ class NotificationViewedEventDispatcherTest {
         String sourceChannel = "WEB";
         String sourceChannelDetails = "some-detail";
 
-        dispatcher.sendNotificationViewed(iun, when, recipientIndex, delegateInfo, sourceChannel, sourceChannelDetails, CommunicationType.LEGAL);
+        NotificationViewActorInfo actorInfo = NotificationViewActorInfo.builder()
+                .cxId("delegate-id").cxType("PG").uid("operator").build();
+        dispatcher.sendNotificationViewed(iun, when, recipientIndex, delegateInfo, sourceChannel, sourceChannelDetails, CommunicationType.LEGAL, actorInfo);
 
-        verify(sqsStrategy).sendNotificationViewed(iun, when, recipientIndex, delegateInfo, sourceChannel, sourceChannelDetails);
+        verify(sqsStrategy).sendNotificationViewed(iun, when, recipientIndex, delegateInfo, sourceChannel, sourceChannelDetails, actorInfo);
         verifyNoInteractions(eventBridgeStrategy);
     }
 
@@ -55,9 +58,11 @@ class NotificationViewedEventDispatcherTest {
         String sourceChannel = "APP_IO";
         String sourceChannelDetails = "some-detail";
 
-        dispatcher.sendNotificationViewed(iun, when, recipientIndex, delegateInfo, sourceChannel, sourceChannelDetails, CommunicationType.INFORMAL);
+        NotificationViewActorInfo actorInfo = NotificationViewActorInfo.builder()
+                .cxId("recipient").cxType("PF").uid("user").build();
+        dispatcher.sendNotificationViewed(iun, when, recipientIndex, delegateInfo, sourceChannel, sourceChannelDetails, CommunicationType.INFORMAL, actorInfo);
 
-        verify(eventBridgeStrategy).sendNotificationViewed(iun, when, recipientIndex, delegateInfo, sourceChannel, sourceChannelDetails);
+        verify(eventBridgeStrategy).sendNotificationViewed(iun, when, recipientIndex, delegateInfo, sourceChannel, sourceChannelDetails, actorInfo);
         verifyNoInteractions(sqsStrategy);
     }
 }

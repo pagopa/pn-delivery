@@ -1,5 +1,6 @@
 package it.pagopa.pn.delivery.svc;
 
+import it.pagopa.pn.api.dto.events.NotificationViewActorInfo;
 import it.pagopa.pn.api.dto.events.NotificationViewDelegateInfo;
 import it.pagopa.pn.commons.configs.MVPParameterConsumer;
 import it.pagopa.pn.commons.exceptions.PnHttpResponseException;
@@ -180,7 +181,7 @@ class NotificationAttachmentServiceTest {
         assertNotNull(result.getUrl());
 
         verify(notificationViewedEventDispatcher, times(0))
-                .sendNotificationViewed(anyString(), any(Instant.class), anyInt(), any(NotificationViewDelegateInfo.class), anyString(), anyString(), any(CommunicationType.class));
+                .sendNotificationViewed(anyString(), any(Instant.class), anyInt(), any(NotificationViewDelegateInfo.class), anyString(), anyString(), any(CommunicationType.class), any(NotificationViewActorInfo.class));
     }
 
     @Test
@@ -238,7 +239,7 @@ class NotificationAttachmentServiceTest {
                         recipientidx, attachmentName, null, false));
 
         verify(notificationViewedEventDispatcher, times(0))
-                .sendNotificationViewed(anyString(), any(Instant.class), anyInt(), any(NotificationViewDelegateInfo.class), anyString(), anyString(), any(CommunicationType.class));
+                .sendNotificationViewed(anyString(), any(Instant.class), anyInt(), any(NotificationViewDelegateInfo.class), anyString(), anyString(), any(CommunicationType.class), any(NotificationViewActorInfo.class));
 
     }
 
@@ -263,7 +264,7 @@ class NotificationAttachmentServiceTest {
                         recipientidx, PAGOPA, null, false));
 
         verify(notificationViewedEventDispatcher, times(0))
-                .sendNotificationViewed(anyString(), any(Instant.class), anyInt(), any(NotificationViewDelegateInfo.class), anyString(), anyString(), any(CommunicationType.class));
+                .sendNotificationViewed(anyString(), any(Instant.class), anyInt(), any(NotificationViewDelegateInfo.class), anyString(), anyString(), any(CommunicationType.class), any(NotificationViewActorInfo.class));
 
     }
 
@@ -296,7 +297,7 @@ class NotificationAttachmentServiceTest {
                         recipientidx, PAGOPA, null, false));
 
         verify(notificationViewedEventDispatcher, times(0))
-                .sendNotificationViewed(anyString(), any(Instant.class), anyInt(), any(NotificationViewDelegateInfo.class), anyString(), anyString(), any(CommunicationType.class));
+                .sendNotificationViewed(anyString(), any(Instant.class), anyInt(), any(NotificationViewDelegateInfo.class), anyString(), anyString(), any(CommunicationType.class), any(NotificationViewActorInfo.class));
 
     }
 
@@ -327,12 +328,13 @@ class NotificationAttachmentServiceTest {
 
         // Then
         assertNotNull(result);
-        assertEquals(IUN + "__" + optNotification.get().getDocuments().get(0).getTitle() + ".pdf",
+        assertEquals(IUN + "__" + optNotification.get().getDocuments().getFirst().getTitle() + ".pdf",
                 result.getFilename());
         assertNotNull(result.getUrl());
 
         verify(notificationViewedEventDispatcher, times(1))
-                .sendNotificationViewed(eq("iun"), any(Instant.class), eq(0), isNull(), isNull(), isNull(), any(CommunicationType.class));
+                .sendNotificationViewed(eq("iun"), any(Instant.class), eq(0), isNull(), isNull(), isNull(), any(CommunicationType.class),
+                        eq(NotificationViewActorInfo.builder().cxId(X_PAGOPA_PN_CX_ID).cxType(cxType).uid(X_PAGOPA_PN_UID).build()));
     }
 
     @Test
@@ -363,12 +365,12 @@ class NotificationAttachmentServiceTest {
 
         // Then
         assertNotNull(result);
-        assertEquals(IUN + "__" + optNotification.get().getDocuments().get(0).getTitle() + ".pdf",
+        assertEquals(IUN + "__" + optNotification.get().getDocuments().getFirst().getTitle() + ".pdf",
                 result.getFilename());
         assertNotNull(result.getUrl());
 
         verify(notificationViewedEventDispatcher, times(0))
-                .sendNotificationViewed(anyString(), any(Instant.class), anyInt(), any(NotificationViewDelegateInfo.class), anyString(), anyString(), any(CommunicationType.class));
+                .sendNotificationViewed(anyString(), any(Instant.class), anyInt(), any(NotificationViewDelegateInfo.class), anyString(), anyString(), any(CommunicationType.class), any(NotificationViewActorInfo.class));
     }
 
     @Test
@@ -401,13 +403,13 @@ class NotificationAttachmentServiceTest {
 
         // Then
         assertNotNull(result);
-        assertEquals(IUN + "__" + optNotification.get().getDocuments().get(0).getTitle() + ".pdf",
+        assertEquals(IUN + "__" + optNotification.get().getDocuments().getFirst().getTitle() + ".pdf",
                 result.getFilename());
         assertNotNull(result.getUrl());
         assertEquals(5, result.getNumberOfPages());
 
         verify(notificationViewedEventDispatcher, times(0))
-                .sendNotificationViewed(anyString(), any(Instant.class), anyInt(), any(NotificationViewDelegateInfo.class), anyString(), anyString(), any(CommunicationType.class));
+                .sendNotificationViewed(anyString(), any(Instant.class), anyInt(), any(NotificationViewDelegateInfo.class), anyString(), anyString(), any(CommunicationType.class), any(NotificationViewActorInfo.class));
     }
 
     @Test
@@ -440,13 +442,13 @@ class NotificationAttachmentServiceTest {
 
         // Then
         assertNotNull(result);
-        assertEquals(IUN + "__" + optNotification.get().getDocuments().get(0).getTitle() + ".pdf",
+        assertEquals(IUN + "__" + optNotification.get().getDocuments().getFirst().getTitle() + ".pdf",
                 result.getFilename());
         assertNotNull(result.getUrl());
         assertNull(result.getNumberOfPages());
 
         verify(notificationViewedEventDispatcher, times(0))
-                .sendNotificationViewed(anyString(), any(Instant.class), anyInt(), any(NotificationViewDelegateInfo.class), anyString(), anyString(), any(CommunicationType.class));
+                .sendNotificationViewed(anyString(), any(Instant.class), anyInt(), any(NotificationViewDelegateInfo.class), anyString(), anyString(), any(CommunicationType.class), any(NotificationViewActorInfo.class));
     }
 
     @Test
@@ -457,7 +459,7 @@ class NotificationAttachmentServiceTest {
         String attachmentName = PAGOPA;
 
         Optional<InternalNotification> optNotification =
-                Optional.ofNullable(buildNotification(IUN, xPagopaPnCxId));
+                Optional.of(buildNotification(IUN, xPagopaPnCxId));
 
         NotificationRecipient recipient = NotificationRecipient.builder().taxId(xPagopaPnCxId).build();
 
@@ -481,7 +483,8 @@ class NotificationAttachmentServiceTest {
         assertNotNull(result.getUrl());
 
         verify(notificationViewedEventDispatcher, times(1))
-                .sendNotificationViewed(eq("iun"), any(Instant.class), eq(0), isNull(), isNull(), isNull(), any(CommunicationType.class));
+                .sendNotificationViewed(eq("iun"), any(Instant.class), eq(0), isNull(), isNull(), isNull(), any(CommunicationType.class),
+                        eq(NotificationViewActorInfo.builder().cxId(xPagopaPnCxId).cxType(cxType).uid(X_PAGOPA_PN_UID).build()));
     }
 
     @Test
@@ -527,7 +530,8 @@ class NotificationAttachmentServiceTest {
         assertNotNull(result.getUrl());
 
         verify(notificationViewedEventDispatcher, times(1))
-                .sendNotificationViewed(eq("iun"), any(Instant.class), eq(0), any(NotificationViewDelegateInfo.class), isNull(), isNull(), any(CommunicationType.class));
+                .sendNotificationViewed(eq("iun"), any(Instant.class), eq(0), any(NotificationViewDelegateInfo.class), isNull(), isNull(), any(CommunicationType.class),
+                        eq(NotificationViewActorInfo.builder().cxId(xPagopaPnCxId).cxType(cxType).uid(X_PAGOPA_PN_UID).build()));
     }
 
     @Test
@@ -566,7 +570,7 @@ class NotificationAttachmentServiceTest {
         );
 
         verify(notificationViewedEventDispatcher, times(0))
-                .sendNotificationViewed(anyString(), any(Instant.class), anyInt(), any(NotificationViewDelegateInfo.class), anyString(), anyString(), any(CommunicationType.class));
+                .sendNotificationViewed(anyString(), any(Instant.class), anyInt(), any(NotificationViewDelegateInfo.class), anyString(), anyString(), any(CommunicationType.class), any(NotificationViewActorInfo.class));
 
     }
 
@@ -696,7 +700,7 @@ class NotificationAttachmentServiceTest {
         Assertions.assertEquals(new BigDecimal(100), fileInfos.getFileDownloadResponse().getContentLength());
         Assertions.assertEquals("application/pdf", fileInfos.getFileDownloadResponse().getContentType());
         Assertions.assertFalse(CollectionUtils.isEmpty(fileInfos.getFileDownloadResponse().getTags()));
-        Assertions.assertEquals("10", fileInfos.getFileDownloadResponse().getTags().get("document_number_of_pages").get(0));
+        Assertions.assertEquals("10", fileInfos.getFileDownloadResponse().getTags().get("document_number_of_pages").getFirst());
     }
 
     @Test
@@ -734,7 +738,7 @@ class NotificationAttachmentServiceTest {
         Assertions.assertEquals(new BigDecimal(100), fileInfos.getFileDownloadResponse().getContentLength());
         Assertions.assertEquals("application/pdf", fileInfos.getFileDownloadResponse().getContentType());
         Assertions.assertFalse(CollectionUtils.isEmpty(fileInfos.getFileDownloadResponse().getTags()));
-        Assertions.assertEquals("10", fileInfos.getFileDownloadResponse().getTags().get("document_number_of_pages").get(0));
+        Assertions.assertEquals("10", fileInfos.getFileDownloadResponse().getTags().get("document_number_of_pages").getFirst());
     }
 
     @Test
@@ -843,7 +847,7 @@ class NotificationAttachmentServiceTest {
         PnNotFoundException ex = assertThrows(PnNotFoundException.class,
                 () -> attachmentService.computeFileInfo(identify, notification));
 
-        assertEquals(ERROR_CODE_DELIVERY_DOCUMENTNOTFOUND, ex.getProblem().getErrors().get(0).getCode());
+        assertEquals(ERROR_CODE_DELIVERY_DOCUMENTNOTFOUND, ex.getProblem().getErrors().getFirst().getCode());
     }
 
     @Test
