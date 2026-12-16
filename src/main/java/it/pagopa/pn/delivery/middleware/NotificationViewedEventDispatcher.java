@@ -1,6 +1,7 @@
 package it.pagopa.pn.delivery.middleware;
 
 import it.pagopa.pn.api.dto.events.NotificationViewDelegateInfo;
+import it.pagopa.pn.api.dto.events.NotificationViewActorInfo;
 import it.pagopa.pn.delivery.middleware.notificationviewedproducer.NotificationViewedEventStrategy;
 import it.pagopa.pn.delivery.models.internal.notification.CommunicationType;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -24,14 +25,14 @@ public class NotificationViewedEventDispatcher {
             String iun, Instant when, int recipientIndex,
             NotificationViewDelegateInfo delegateInfo,
             String sourceChannel, String sourceChannelDetails,
-            CommunicationType communicationType) {
+            CommunicationType communicationType, NotificationViewActorInfo actorInfo) {
 
         NotificationViewedEventStrategy strategy = communicationType == CommunicationType.LEGAL
                 ? sqsStrategy
                 : eventBridgeStrategy;
 
         strategy.sendNotificationViewed(
-                iun, when, recipientIndex, delegateInfo, sourceChannel, sourceChannelDetails
+                iun, when, recipientIndex, delegateInfo, sourceChannel, sourceChannelDetails, actorInfo
         );
     }
 }

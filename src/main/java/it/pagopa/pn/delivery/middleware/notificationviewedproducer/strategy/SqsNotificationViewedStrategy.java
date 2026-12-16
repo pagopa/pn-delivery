@@ -1,6 +1,7 @@
 package it.pagopa.pn.delivery.middleware.notificationviewedproducer.strategy;
 
 import it.pagopa.pn.api.dto.events.NotificationViewDelegateInfo;
+import it.pagopa.pn.api.dto.events.NotificationViewActorInfo;
 import it.pagopa.pn.delivery.middleware.notificationviewedproducer.NotificationViewedEventStrategy;
 import it.pagopa.pn.delivery.middleware.notificationviewedproducer.strategy.producer.NotificationViewedProducer;
 import org.springframework.stereotype.Component;
@@ -20,9 +21,9 @@ public class SqsNotificationViewedStrategy implements NotificationViewedEventStr
     public void sendNotificationViewed(
             String iun, Instant when, int recipientIndex,
             NotificationViewDelegateInfo delegateInfo,
-            String sourceChannel, String sourceChannelDetails) {
+            String sourceChannel, String sourceChannelDetails, NotificationViewActorInfo actorInfo) {
         producer.sendNotificationViewed(
-                iun, when, recipientIndex, delegateInfo, sourceChannel, sourceChannelDetails
+                iun, when, recipientIndex, delegateInfo, sourceChannel, sourceChannelDetails, actorInfo
         );
     }
 }

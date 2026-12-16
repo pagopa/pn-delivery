@@ -9,7 +9,7 @@ public class NotificationViewedUtils {
         // utility class, prevent instantiation
     }
 
-    public static PnDeliveryNotificationViewedEvent buildNotificationViewed(String iun, Instant when, int recipientIndex, NotificationViewDelegateInfo delegateInfo, String sourceChannel, String sourceChannelDetails) {
+    public static PnDeliveryNotificationViewedEvent buildNotificationViewed(String iun, Instant when, int recipientIndex, NotificationViewDelegateInfo delegateInfo, String sourceChannel, String sourceChannelDetails, NotificationViewActorInfo actorInfo) {
         String eventId = iun + "_notification_viewed_rec" + recipientIndex;
         return PnDeliveryNotificationViewedEvent.builder()
                 .messageDeduplicationId(eventId)
@@ -26,6 +26,7 @@ public class NotificationViewedUtils {
                         .iun( iun )
                         .recipientIndex( recipientIndex )
                         .delegateInfo( delegateInfo )
+                        .actorInfo( actorInfo )
                         .sourceChannel( sourceChannel )
                         .sourceChannelDetails( sourceChannelDetails )
                         .viewedDate( when )

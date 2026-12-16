@@ -1,5 +1,6 @@
 package it.pagopa.pn.delivery.svc;
 
+import it.pagopa.pn.api.dto.events.NotificationViewActorInfo;
 import it.pagopa.pn.api.dto.events.NotificationViewDelegateInfo;
 import it.pagopa.pn.commons.log.PnAuditLogBuilder;
 import it.pagopa.pn.commons.log.PnAuditLogEvent;
@@ -170,7 +171,8 @@ class LegalNotificationDetailRetrieverStrategyTest {
                 0,
                 null,
                 SOURCE_CHANNEL,
-                SOURCE_CHANNEL_DETAILS
+                SOURCE_CHANNEL_DETAILS,
+                NotificationViewActorInfo.builder().cxId(RECIPIENT_ID).cxType("PF").uid(UID).build()
         );
     }
 
@@ -215,7 +217,8 @@ class LegalNotificationDetailRetrieverStrategyTest {
                 eq(0),
                 delegateInfoCaptor.capture(),
                 eq(SOURCE_CHANNEL),
-                eq(SOURCE_CHANNEL_DETAILS)
+                eq(SOURCE_CHANNEL_DETAILS),
+                eq(NotificationViewActorInfo.builder().cxId(DELEGATE_ID).cxType("PF").uid(UID).build())
         );
 
         NotificationViewDelegateInfo delegateInfo = delegateInfoCaptor.getValue();
@@ -393,4 +396,3 @@ class LegalNotificationDetailRetrieverStrategyTest {
                 .build();
     }
 }
-

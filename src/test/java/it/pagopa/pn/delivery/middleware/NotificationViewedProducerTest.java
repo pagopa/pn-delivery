@@ -58,6 +58,6 @@ class NotificationViewedProducerTest {
                 .mandateId( "mandateId" )
                 .build();
 
-        assertThrows(NullPointerException.class,() -> notificationViewedProducer.sendNotificationViewed( iun, when, recipientIndex, delegateInfo, X_PAGOPA_PN_SRC_CH,X_PAGOPA_PN_SRC_CH_DET ));
+        assertThrows(NullPointerException.class,() -> notificationViewedProducer.sendNotificationViewed( iun, when, recipientIndex, delegateInfo, X_PAGOPA_PN_SRC_CH,X_PAGOPA_PN_SRC_CH_DET, null ));
     }
 }

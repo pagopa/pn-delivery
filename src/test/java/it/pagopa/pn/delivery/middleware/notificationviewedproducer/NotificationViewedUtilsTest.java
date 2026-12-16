@@ -18,14 +18,17 @@ class NotificationViewedUtilsTest {
         NotificationViewDelegateInfo delegateInfo = NotificationViewDelegateInfo.builder().build();
         String sourceChannel = "WEB";
         String sourceChannelDetails = "BROWSER";
+        NotificationViewActorInfo actorInfo = NotificationViewActorInfo.builder()
+                .cxId("organization").cxType("PG").uid("operator").build();
 
         PnDeliveryNotificationViewedEvent event = NotificationViewedUtils.buildNotificationViewed(
-                IUN, WHEN, recipientIndex, delegateInfo, sourceChannel, sourceChannelDetails);
+                IUN, WHEN, recipientIndex, delegateInfo, sourceChannel, sourceChannelDetails, actorInfo);
 
         PnDeliveryNotificationViewedEvent.Payload payload = event.getPayload();
         assertEquals(IUN, payload.getIun());
         assertEquals(recipientIndex, payload.getRecipientIndex());
         assertEquals(delegateInfo, payload.getDelegateInfo());
+        assertEquals(actorInfo, payload.getActorInfo());
         assertEquals(sourceChannel, payload.getSourceChannel());
         assertEquals(sourceChannelDetails, payload.getSourceChannelDetails());
         assertEquals(WHEN, payload.getViewedDate());

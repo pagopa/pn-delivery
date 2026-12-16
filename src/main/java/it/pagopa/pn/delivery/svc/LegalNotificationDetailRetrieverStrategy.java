@@ -1,6 +1,7 @@
 package it.pagopa.pn.delivery.svc;
 
 import it.pagopa.pn.api.dto.events.NotificationViewDelegateInfo;
+import it.pagopa.pn.api.dto.events.NotificationViewActorInfo;
 import it.pagopa.pn.commons.log.PnAuditLogEvent;
 import it.pagopa.pn.commons.utils.MDCUtils;
 import it.pagopa.pn.delivery.exception.PnForbiddenException;
@@ -181,7 +182,7 @@ public class LegalNotificationDetailRetrieverStrategy implements NotificationDet
 
 		if(!mandates.isEmpty()) {
 			// Considerando che abbiamo fornito il filtro sul mandateId, dovrebbe esserci al massimo una delega valida.
-			InternalMandateDto mandate = mandates.get(0);
+			InternalMandateDto mandate = mandates.getFirst();
 			log.info( "Valid mandate for notification detail for delegate={}", userId );
 			return mandate;
 		}
@@ -200,7 +201,12 @@ public class LegalNotificationDetailRetrieverStrategy implements NotificationDet
 		String iun = notification.getIun();
 		log.info("Send \"notification acknowlwdgement\" event for iun={}", iun);
 		Instant createdAt = clock.instant();
-		notificationAcknowledgementProducer.sendNotificationViewed( iun, createdAt, recipientIndex, delegateInfo, internalAuthHeader.xPagopaPnSrcCh(), internalAuthHeader.xPagopaPnSrcChDetails() );
+		NotificationViewActorInfo actorInfo = NotificationViewActorInfo.builder()
+				.cxId(internalAuthHeader.xPagopaPnCxId())
+				.cxType(internalAuthHeader.cxType())
+				.uid(internalAuthHeader.xPagopaPnUid())
+				.build();
+		notificationAcknowledgementProducer.sendNotificationViewed( iun, createdAt, recipientIndex, delegateInfo, internalAuthHeader.xPagopaPnSrcCh(), internalAuthHeader.xPagopaPnSrcChDetails(), actorInfo );
 	}
 
 	private int getRecipientIndexFromRecipientId(InternalNotification internalNotification, String recipientId) {

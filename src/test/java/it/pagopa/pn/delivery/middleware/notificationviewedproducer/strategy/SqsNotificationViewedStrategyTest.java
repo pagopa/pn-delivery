@@ -1,6 +1,7 @@
 package it.pagopa.pn.delivery.middleware.notificationviewedproducer.strategy;
 
 import it.pagopa.pn.api.dto.events.NotificationViewDelegateInfo;
+import it.pagopa.pn.api.dto.events.NotificationViewActorInfo;
 import it.pagopa.pn.delivery.middleware.notificationviewedproducer.strategy.producer.NotificationViewedProducer;
 import org.junit.jupiter.api.Test;
 
@@ -23,8 +24,10 @@ class SqsNotificationViewedStrategyTest {
         String sourceChannel = "WEB";
         String sourceChannelDetails = "BROWSER";
 
-        strategy.sendNotificationViewed(IUN, WHEN, recipientIndex, delegateInfo, sourceChannel, sourceChannelDetails);
+        NotificationViewActorInfo actorInfo = NotificationViewActorInfo.builder()
+                .cxId("delegate").cxType("PG").uid("operator").build();
+        strategy.sendNotificationViewed(IUN, WHEN, recipientIndex, delegateInfo, sourceChannel, sourceChannelDetails, actorInfo);
 
-        verify(producer).sendNotificationViewed(IUN, WHEN, recipientIndex, delegateInfo, sourceChannel, sourceChannelDetails);
+        verify(producer).sendNotificationViewed(IUN, WHEN, recipientIndex, delegateInfo, sourceChannel, sourceChannelDetails, actorInfo);
     }
 }
