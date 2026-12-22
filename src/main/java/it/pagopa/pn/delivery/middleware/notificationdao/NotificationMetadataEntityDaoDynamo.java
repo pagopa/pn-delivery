@@ -275,6 +275,10 @@ public class NotificationMetadataEntityDaoDynamo extends AbstractDynamoKeyValueS
         if (viewed != null && !viewed.equals(entity.getViewed())) {
             return false;
         }
+        Boolean paid = inputSearchNotificationDto.getPaid();
+        if (paid != null && !paid.equals(entity.getPaid())) {
+            return false;
+        }
         Boolean delivered = inputSearchNotificationDto.getDelivered();
         return delivered == null || delivered.equals(entity.getDelivered());
     }
@@ -538,6 +542,18 @@ public class NotificationMetadataEntityDaoDynamo extends AbstractDynamoKeyValueS
             expressionBuilder.append( NotificationMetadataEntity.FIELD_DELIVERED + " = :delivered )" );
             filterExpressionBuilder.putExpressionValue(":delivered",
                     AttributeValue.builder().bool(delivered).build());
+        }
+
+        Boolean paid = inputSearchNotificationDto.getPaid();
+        if (paid != null) {
+            log.trace( "Add paid filter expression delivered={}", paid );
+            if ( expressionBuilder.length() > 0 )
+                expressionBuilder.append( " AND ( " );
+            else
+                expressionBuilder.append( " ( " );
+            expressionBuilder.append( NotificationMetadataEntity.FIELD_PAID + " = :paid )" );
+            filterExpressionBuilder.putExpressionValue(":paid",
+                    AttributeValue.builder().bool(paid).build());
         }
     }
 
