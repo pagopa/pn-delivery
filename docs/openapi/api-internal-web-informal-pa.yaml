@@ -48,6 +48,7 @@ paths:
         - $ref: './parameters-notification-search.yaml#/components/parameters/notificationSearchInformalStatuses'
         - $ref: './parameters-notification-search.yaml#/components/parameters/notificationSearchViewed'
         - $ref: './parameters-notification-search.yaml#/components/parameters/notificationSearchDelivered'
+        - $ref: './parameters-notification-search.yaml#/components/parameters/notificationSearchPaid'
         - $ref: './parameters-notification-search.yaml#/components/parameters/notificationSearchPageSize'
         - $ref: './parameters-notification-search.yaml#/components/parameters/notificationSearchNextPagesKey'
       responses:

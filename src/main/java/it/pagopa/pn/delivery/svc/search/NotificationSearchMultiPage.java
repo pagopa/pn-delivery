@@ -94,7 +94,7 @@ public abstract class NotificationSearchMultiPage extends NotificationSearch {
      * Sono indipendenti, basta che almeno uno sia valorizzato.
      */
     private boolean isEsitoFilterApplied(InputSearchNotificationDto inputSearchNotificationDto) {
-        return inputSearchNotificationDto.getViewed() != null || inputSearchNotificationDto.getDelivered() != null;
+        return inputSearchNotificationDto.getViewed() != null || inputSearchNotificationDto.getDelivered() != null || inputSearchNotificationDto.getPaid() != null;
     }
 
     /**

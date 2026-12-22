@@ -54,6 +54,8 @@ public class InputSearchNotificationDto {
 
     private Boolean delivered;
 
+    private Boolean paid;
+
     private boolean receiverIdIsOpaque;
 
     @Positive

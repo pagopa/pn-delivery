@@ -195,6 +195,15 @@ components:
         (true = consegnate, false = non consegnate).
       schema:
         type: boolean
+    notificationSearchPaid:
+      name: paid
+      in: query
+      required: false
+      description: >-
+        Se valorizzato, filtra le comunicazioni bonarie in base all'esito di pagamento
+        (true = pagata, false = non pagata).
+      schema:
+        type: boolean
     cxType:
       name: cxType
       in: query
